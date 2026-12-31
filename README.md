@@ -97,21 +97,21 @@ npx supabase login
 ```
 
 ```powershell
-npx supabase link --project-ref YOUR-PROJECT-REF
+npx supabase link --project-ref pzbxmcdiqwlkpgrutnrj
 ```
 
 ```powershell
 npx supabase functions deploy invite-user
 ```
 
-The project ref is the `xxxx` part of `https://xxxx.supabase.co`.
+Our project: `pzbxmcdiqwlkpgrutnrj` (region ap-northeast-2, Seoul), at `https://pzbxmcdiqwlkpgrutnrj.supabase.co`.
 
 ### 5. Invite the admin and the editor
 
 Run this on your own computer (it uses the secret service_role key, which must stay private):
 
 ```powershell
-$env:SUPABASE_URL="https://xxxx.supabase.co"; $env:SUPABASE_SERVICE_ROLE_KEY="paste-service-role-key"; $env:ADMIN_EMAIL="arky@example.com"; $env:EDITOR_EMAIL="wife@example.com"; $env:SITE_URL="https://lubiledger.vercel.app"; npm run seed:users
+$env:SUPABASE_URL="https://pzbxmcdiqwlkpgrutnrj.supabase.co"; $env:SUPABASE_SERVICE_ROLE_KEY="paste-service-role-key"; $env:ADMIN_EMAIL="arky@example.com"; $env:EDITOR_EMAIL="wife@example.com"; $env:SITE_URL="https://lubiledger.vercel.app"; npm run seed:users
 ```
 
 Both get an email with a sign-in link. Everyone else is invited from the app's **People** screen.
