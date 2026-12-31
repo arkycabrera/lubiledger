@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@theme {
+  --color-maroon-50: #fbf3f1;
+  --color-maroon-100: #f4e1dc;
+  --color-maroon-600: #8a3a2b;
+  --color-maroon-700: #6b2a1f;
+  --color-maroon-800: #521f17;
+  --color-shell: #8b5a2b;
+  --color-cream: #fbf7f2;
+}
+
+html {
+  font-size: 18px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  @apply bg-cream text-stone-900 antialiased;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+}
