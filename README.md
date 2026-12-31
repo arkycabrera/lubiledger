@@ -19,6 +19,9 @@ See [BRIEF.md](BRIEF.md) for the full specification.
 |---|---|
 | `src/` | The app (React + TypeScript + Tailwind) |
 | `src/i18n/en.ts` | Every word the app shows (add Bisaya here later) |
+| `src/screens/` | One file per screen |
+| `src/lib/ledger.ts` | Balance logic (mirrors the database rules) |
+| `src/lib/api.ts`, `src/lib/demo.ts` | Real database calls, and the demo stand-in |
 | `supabase/migrations/` | Database tables, rules, permissions and functions |
 | `supabase/tests/` | Tests proving the database rules (run without Docker) |
 | `supabase/functions/invite-user/` | Server function that emails invites |
@@ -41,6 +44,12 @@ npm test
 `npm run dev` starts the app at http://localhost:5173. `npm test` runs all tests, including the
 database rule tests (no Docker needed: they use an in-memory Postgres).
 
+### Try it now: demo mode
+
+Until the Supabase settings are filled in, the app runs in **demo mode** (yellow banner at the top):
+sample data kept in your browser only, following the same rules as the real database. Sign in with
+`admin@demo`, `editor@demo` or `viewer@demo` to see each role. Settings → "Reset demo data" starts over.
+
 ---
 
 ## One-time setup (owner, about 20 minutes)
@@ -56,6 +65,9 @@ database rule tests (no Docker needed: they use an in-memory Postgres).
 4. **Authentication → Sign In / Providers**:
    - Turn **off** "Allow new users to sign up". (Only invited people may log in.)
    - Make sure **Email** is enabled. You can turn off "Confirm email": invites already confirm it.
+   - **Authentication → Emails → Magic Link**: add the line `Or type this code in the app: {{ .Token }}`
+     to the template. Phones with the app installed sometimes open links in the browser instead of the
+     app; the code lets people sign in inside the app.
 5. **Authentication → URL Configuration**:
    - **Site URL**: your Vercel address from step 3 below (for now `http://localhost:5173`).
    - **Redirect URLs**: add `http://localhost:5173` and, later, your Vercel address.
@@ -126,8 +138,8 @@ All rules live in the database, so they hold even if someone calls the API direc
 
 1. ✅ Setup: scaffold, Tailwind, lint, PWA shell, README
 2. ✅ Database: tables, seed accounts, RLS, triggers, RPCs, rule tests
-3. ⬜ Auth and roles: magic-link login, People screen
-4. ⬜ Core entries: home, account detail, add/edit/delete, history
+3. ✅ Auth and roles: magic-link login (plus email code), People screen, role-based screens
+4. ✅ Core entries: home, account detail, add/edit/delete/restore, history, needs-review screen
 5. ⬜ Quarterly report and CSV/XLSX export
 6. ⬜ PWA and offline queue, needs-review flow, sync status
 7. ⬜ Polish and family trial
